@@ -1,0 +1,37 @@
+<div class="container-fluid pt-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="m-0 text-uppercase font-weight-bold">Tất cả bài viết</h4>
+            <a href="/add-post" class="btn btn-primary">+ Viết bài mới</a>
+        </div>
+        <div class="table-responsive bg-white p-4 border">
+            <table class="table table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Ảnh</th>
+                        <th>Tiêu đề</th>
+                        <th>Tác giả</th>
+                        <th>Danh mục</th>
+                        <th>Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% posts.forEach(post => { %>
+                    <tr>
+                        <td><img src="<%= post.image ? '/uploads/' + post.image : '/img/default.jpg' %>" width="60"></td>
+                        <td><div style="max-width: 300px;" class="text-truncate"><strong><%= post.title %></strong></div></td>
+                        <td><%= post.author_name %></td>
+                        <td><span class="badge badge-info"><%= post.cat_name %></span></td>
+                        <td>
+                            <a href="/delete-post/<%= post.id %>" class="text-danger" onclick="return confirm('Xóa bài viết này?')">
+                                <i class="fa fa-trash"></i> Xóa
+                            </a>
+                            <a href="/edit-post/<%= post.id %>" class="btn btn-warning btn-sm">Sửa</a>
+                        </td>
+                    </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

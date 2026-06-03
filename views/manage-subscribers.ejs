@@ -1,0 +1,39 @@
+<div class="container-fluid pt-5">
+    <div class="container">
+        <div class="section-title">
+            <h4 class="m-0 text-uppercase font-weight-bold">Danh sách đăng ký nhận tin</h4>
+        </div>
+        <div class="bg-white border p-4">
+            <table class="table table-hover">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Email</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (subscribers.length > 0) { %>
+                        <% subscribers.forEach(sub => { %>
+                            <tr>
+                                <td><%= sub.id %></td>
+                                <td><%= sub.email %></td>
+                                <td><%= new Date(sub.created_at).toLocaleString('vi-VN') %></td>
+                                <td>
+                                    <a href="/delete-subscriber/<%= sub.id %>" 
+                                       class="btn btn-sm btn-danger" 
+                                       onclick="return confirm('Xóa email này?')">Xóa</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    <% } else { %>
+                        <tr>
+                            <td colspan="4" class="text-center">Chưa có ai đăng ký.</td>
+                        </tr>
+                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

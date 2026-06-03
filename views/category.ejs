@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h2>Bài viết theo danh mục</h2>
+
+    <div class="row">
+        <% if (posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+                <div class="col-lg-6 mb-3">
+                    <div class="card">
+                        <img class="card-img-top" 
+                             src="<%= post.image ? '/uploads/' + post.image : '/img/default.jpg' %>">
+
+                        <div class="card-body">
+                            <h5>
+                                <a href="/post/<%= post.slug %>">
+                                    <%= post.title %>
+                                </a>
+                            </h5>
+
+                            <p><%= post.summary %></p>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>Không có bài viết trong danh mục này.</p>
+        <% } %>
+    </div>
+</div>

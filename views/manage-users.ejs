@@ -1,0 +1,120 @@
+<div class="container mt-4">
+    <h2>Quản lý người dùng</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <% users.forEach(u => { %>
+                <tr>
+                    <td><%= u.id %></td>
+                    <td><%= u.username %></td>
+                    <td><%= u.full_name %></td>
+                    <td><%= u.email %></td>
+
+                    <td>
+                        <form action="/update-user-role/<%= u.id %>" method="POST">
+                            <select name="role" onchange="this.form.submit()">
+                                <option value="user" <%= u.role === 'user' ? 'selected' : '' %>>User</option>
+                                <option value="admin" <%= u.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                            </select>
+                        </form>
+                    </td>
+
+                    <td>
+                            <button class="btn btn-warning btn-sm"
+                                onclick="editUser(
+                                    '<%= u.id %>',
+                                    '<%= u.username %>',
+                                    '<%= u.full_name %>',
+                                    '<%= u.email %>',
+                                    '<%= u.role %>'
+                                )">
+                                Sửa
+                            </button>
+
+                        <a href="/delete-user/<%= u.id %>" 
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('Xóa user này?')">
+                           Xóa
+                        </a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>
+<div class="container mt-4">
+    <h2>Quản lý người dùng</h2>
+
+<form action="/add-user" method="POST" id="userForm" class="mb-4 border p-3 shadow-sm bg-white rounded">
+    <h5 id="formTitle">Thêm người dùng</h5>
+
+    <!-- ID ẩn -->
+    <input type="hidden" name="id" id="user_id">
+
+    <div class="row g-2">
+        <div class="col">
+            <input id="username" name="username" class="form-control" placeholder="Username" required>
+        </div>
+        <div class="col">
+            <input id="full_name" name="full_name" class="form-control" placeholder="Họ tên">
+        </div>
+        <div class="col">
+            <input id="email" name="email" class="form-control" placeholder="Email" required>
+        </div>
+        <div class="col">
+            <input id="password" name="password" type="password" class="form-control" placeholder="Password">
+        </div>
+        <div class="col">
+            <select id="role" name="role" class="form-control">
+                <option value="user">User</option>
+                <option value="admin">Admin</option>
+            </select>
+        </div>
+
+        <div class="col d-flex gap-2">
+            <button class="btn btn-success" id="submitBtn">Thêm</button>
+            <button type="button" class="btn btn-secondary" onclick="resetForm()">Reset</button>
+        </div>
+    </div>
+</form>
+    <script>
+function editUser(id, username, full_name, email, role) {
+    document.getElementById('user_id').value = id;
+    document.getElementById('username').value = username;
+    document.getElementById('full_name').value = full_name;
+    document.getElementById('email').value = email;
+    document.getElementById('role').value = role;
+
+    // đổi action form
+    document.getElementById('userForm').action = '/update-user';
+
+    // đổi nút
+    document.getElementById('submitBtn').innerText = 'Cập nhật';
+    document.getElementById('submitBtn').classList.remove('btn-success');
+    document.getElementById('submitBtn').classList.add('btn-warning');
+
+    document.getElementById('formTitle').innerText = 'Cập nhật người dùng';
+}
+
+function resetForm() {
+    document.getElementById('userForm').reset();
+    document.getElementById('userForm').action = '/add-user';
+
+    document.getElementById('submitBtn').innerText = 'Thêm';
+    document.getElementById('submitBtn').classList.remove('btn-warning');
+    document.getElementById('submitBtn').classList.add('btn-success');
+
+    document.getElementById('formTitle').innerText = 'Thêm người dùng';
+}
+</script>

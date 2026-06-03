@@ -1,0 +1,55 @@
+<div class="container-fluid p-0">
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark py-2 py-lg-0 px-lg-5">
+        <a href="/home" class="navbar-brand d-block d-lg-none">
+            <h1 class="m-0 display-4 text-uppercase text-primary">Biz<span class="text-white font-weight-normal">News</span></h1>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between px-0 px-lg-3" id="navbarCollapse">
+            <div class="navbar-nav mr-auto py-0">
+                <a href="/home" class="nav-item nav-link active">Home</a>
+                <a href="/contact" class="nav-item nav-link">Contact</a>
+
+                <% if (user) { %>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">Quản lý</a>
+                        <div class="dropdown-menu rounded-0 m-0">
+                            <a href="/add-post" class="dropdown-item">Đăng bài viết</a>
+                            
+                            <% if (user.role === 'admin') { %>
+                                <div class="dropdown-divider"></div>
+                                <h6 class="dropdown-header text-danger">QUẢN TRỊ VIÊN</h6>
+                                <a href="/manage-posts" class="dropdown-item">Quản lý bài viết</a>
+                                <a href="/manage-categories" class="dropdown-item">Quản lý danh mục</a>
+                                <a href="/manage-users" class="dropdown-item">Quản lý người dùng</a>
+                                <a href="/manage-contacts" class="dropdown-item">Liên hệ khách</a>
+                            <% } %>
+                        </div>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="ml-auto d-none d-lg-flex align-items-center" style="max-width: 450px;">
+                <% if (user) { %>
+                    <span class="text-white mr-3">Chào, <strong><%= user.full_name || user.name %></strong></span>
+                    <a href="/logout" class="btn btn-primary btn-sm text-dark font-weight-bold">Đăng xuất</a>
+                <% } else { %>
+                    <form action="/login" method="POST" class="input-group">
+                        <input type="email" name="email" class="form-control border-0" placeholder="Email" required style="width: 120px;">
+                        <input type="password" name="password" class="form-control border-0 ml-1" placeholder="Mật khẩu" required style="width: 120px;">
+                        <div class="input-group-append">
+                            <button type="submit" class="input-group-text bg-primary text-dark border-0 px-3 font-weight-bold">
+                                LOGIN
+                            </button>
+                        </div>
+                    </form>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+</div>
+            <form action="/search" method="GET" class="d-flex">
+                <input type="text" name="q" class="form-control" placeholder="Tìm bài viết...">
+                <button class="btn btn-primary ml-2">Tìm</button>
+            </form>

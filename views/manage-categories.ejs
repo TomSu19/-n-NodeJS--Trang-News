@@ -1,0 +1,87 @@
+
+<div class="container mt-4">
+    <h2>Quản lý danh mục</h2>
+
+    <!-- FORM THÊM CATEGORY -->
+    <form id="categoryForm" action="/add-category" method="POST" class="mb-3 border p-3">
+        <h5>Thêm danh mục</h5>
+       
+        <div class="row">
+            <input type="hidden" id="cat_id" name="id">
+            <div class="col">
+                <input id="cat_name" name="name" class="form-control" placeholder="Tên danh mục" required>
+            </div>
+            <div class="col">
+                <input id="cat_slug" name="slug" class="form-control" placeholder="Slug" required>
+            </div>
+            <div class="col">
+                <button id="btnSubmit" class="btn btn-primary">Thêm</button>
+            </div>
+        </div>
+    </form>
+<table class="table table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Tên danh mục</th>
+            <th>Slug</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% categories.forEach(cat => { %>
+            <tr>
+                <td><%= cat.id %></td>
+                <td><%= cat.name %></td>
+                <td><code><%= cat.slug %></code></td>
+                <td>
+                    <button class="btn btn-warning btn-sm"
+                        onclick="editCategory('<%= cat.id %>', '<%= cat.name %>', '<%= cat.slug %>')">
+                        Sửa
+                    </button>
+                    <button class="btn btn-danger btn-sm">Xóa</button>
+                </td>
+            </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+
+<script>
+
+function editCategory(id, name, slug) {
+    document.getElementById('cat_id').value = id;
+
+    // nếu có ô hiển thị
+    const display = document.getElementById('cat_id_display');
+    if (display) display.value = id;
+
+    document.getElementById('cat_name').value = name;
+    document.getElementById('cat_slug').value = slug;
+
+    document.getElementById('categoryForm').action = '/update-category';
+    document.getElementById('btnSubmit').innerText = 'Cập nhật';
+}
+
+
+function resetForm() {
+    document.getElementById('cat_id').value = '';
+    document.getElementById('cat_name').value = '';
+    document.getElementById('cat_slug').value = '';
+
+    document.getElementById('categoryForm').action = '/add-category';
+
+    document.getElementById('formTitle').innerText = 'Thêm danh mục';
+    document.getElementById('btnSubmit').innerText = 'Thêm';
+}
+</script>
+ <script>
+            document.getElementById('cat_name').addEventListener('input', function() {
+                let slug = this.value.toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^\w ]+/g, '')
+                    .replace(/ +/g, '-');
+
+                document.getElementById('cat_slug').value = slug;
+            });
+</script>

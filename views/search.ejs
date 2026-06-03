@@ -1,0 +1,28 @@
+<div class="container mt-4">
+    <h3>Kết quả tìm kiếm: "<%= keyword %>"</h3>
+
+    <div class="row">
+        <% if (posts.length > 0) { %>
+            <% posts.forEach(post => { %>
+                <div class="col-lg-6 mb-3">
+                    <div class="card">
+                        <img class="card-img-top" 
+                             src="<%= post.image ? '/uploads/' + post.image : '/img/default.jpg' %>">
+
+                        <div class="card-body">
+                            <h5>
+                                <a href="/post/<%= post.slug %>">
+                                    <%= post.title %>
+                                </a>
+                            </h5>
+
+                            <p><%= post.summary %></p>
+                        </div>
+                    </div>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p>Không tìm thấy bài viết nào.</p>
+        <% } %>
+    </div>
+</div>

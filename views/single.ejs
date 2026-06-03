@@ -1,0 +1,20 @@
+<div class="container mt-5">
+    <h1><%= post.title %></h1>
+
+    <p class="text-muted">
+        Tác giả: <%= post.username %> |
+        Ngày đăng: <%= new Date(post.created_at).toLocaleDateString('vi-VN') %>
+    </p>
+
+    <img src="<%= post.image ? '/uploads/' + post.image : '/img/default.jpg' %>" 
+         class="img-fluid mb-3">
+
+    <h5>Tóm tắt</h5>
+    <p><%= post.summary %></p>
+
+    <hr>
+
+    <div>
+        <%- post.content %>
+    </div>
+</div>

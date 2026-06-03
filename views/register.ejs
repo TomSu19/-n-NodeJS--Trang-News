@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | News Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page"> <div class="login-container" style="max-width: 500px;"> <div class="login-card">
+            <div class="login-header">
+                <a href="/home" class="logo">NEWS<span>PORTAL</span></a>
+                <h2>Tạo tài khoản mới</h2>
+                <p>Trở thành thành viên để nhận tin tức đặc quyền</p>
+            </div>
+
+            <form action="/register" method="POST" class="login-form">
+                <div class="row-custom">
+                    <div class="form-group">
+                        <label for="username">Tên tài khoản</label>
+                        <input type="text" id="username" name="username" placeholder="Ví dụ: nva123" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Địa chỉ Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="full_name">Họ và Tên</label>
+                    <input type="text" id="full_name" name="full_name" placeholder="Nhập họ và tên đầy đủ" required>
+                </div>
+                <div class="form-row-split">
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" name="password" placeholder="******" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Xác nhận</label>
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="******" required>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" required> Tôi đồng ý với <a href="#">Điều khoản sử dụng</a>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-login">ĐĂNG KÝ NGAY</button>
+            </form>
+
+            <div class="login-footer">
+                <p>Đã có tài khoản? <a href="/login">Đăng nhập tại đây</a></p>
+                <div class="back-home">
+                    <a href="/home">← Quay về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
